@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+.container{
+    background:#fff;
+    padding:20px;
+    width:90%;
+    max-width:700px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+h2{text-align:center;color:#333;}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0056b3;
+}
+#output{
+    margin-top:20px;
+    background:#f4f4f4;
+    padding:15px;
+    white-space:pre-wrap;
+    border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Auto Letter Creator</h2>
+
+<input type="text" id="date" placeholder="Date">
+<input type="text" id="sender" placeholder="Your Name">
+<input type="text" id="receiver" placeholder="Receiver Name">
+<input type="text" id="subject" placeholder="Subject">
+<textarea id="body" rows="6" placeholder="Letter Body"></textarea>
+
+<button onclick="generateLetter()">Generate Letter</button>
+
+<div id="output"></div>
+</div>
+
+<script>
+function generateLetter(){
+    let date=document.getElementById("date").value;
+    let sender=document.getElementById("sender").value;
+    let receiver=document.getElementById("receiver").value;
+    let subject=document.getElementById("subject").value;
+    let body=document.getElementById("body").value;
+
+    let letter=`Date: ${date}
+
+To,
+${receiver}
+
+Subject: ${subject}
+
+Dear ${receiver},
+
+${body}
+
+Thank you.
+
+Sincerely,
+${sender}`;
+
+    document.getElementById("output").textContent=letter;
+}
+</script>
+
+</body>
+</html>
